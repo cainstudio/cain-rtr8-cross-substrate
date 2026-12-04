@@ -1,0 +1,7 @@
+{
+ "schema": "cain42.signature.v1",
+ "key_id": "RTR8-STUDY-KEY-2026-12-04",
+ "algorithm": "ed25519",
+ "public_key": "8a5553e32b8106df84adb2151a1520aa796327e3132a6b5c9bf32434b789e5e3",
+ "signature": "5349cfa70727df8082e2f19e357180e292b982500be17feb567ba7868c1231fa41cc74358738183598907fd3d0ce363261e3c5c6ca9cdd3e4e99c9997be3950a"
+}

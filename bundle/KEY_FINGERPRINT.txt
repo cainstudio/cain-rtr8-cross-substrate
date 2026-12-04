@@ -1,0 +1,2 @@
+key_id: RTR8-STUDY-KEY-2026-12-04
+public_key_sha256: 157226ae4311ac68375ce0a4cbe469cff537daba15ae2445b3cfaa8d602f3559

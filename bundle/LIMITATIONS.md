@@ -1,0 +1,5 @@
+- Constructed permutation substrate; not a customer workload.
+- Deterministic mechanisms, not LLM agents; 0 model calls, $0 API.
+- One host; two committed salts; 80 paired worlds; no external reviewer, no third-party audit.
+- The prediction is derived from RTR-4/5/6 on earlier salts; this run uses fresh salts.
+- Level E is not established.

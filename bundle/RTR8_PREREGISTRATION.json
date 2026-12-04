@@ -1,0 +1,140 @@
+{
+ "schema": "cain42.rtr8.preregistration.v1",
+ "study": "RTR-8-CROSS-SUBSTRATE",
+ "entity": "FIRME AI CORPORATION",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "created_at": "2026-12-04T18:58:29Z",
+ "salt_commitment": "39a122c49755ad86936f90d4cca369e46a936a03edb6de2e8e484f1b1b25b072",
+ "salts_committed_not_revealed": true,
+ "worlds_per_salt": 20,
+ "planned_n": 40,
+ "generations": 5,
+ "arms": [
+  "FROZEN",
+  "C64_W16",
+  "C256_W64",
+  "C512_W32",
+  "C512_W64",
+  "C512_W128",
+  "C4096_W64"
+ ],
+ "sesoi": 0.05,
+ "alpha": 0.05,
+ "paired_unit": "one world",
+ "correction": "Holm across gated hypotheses",
+ "decision_rule": [
+  "CONFIRMED: delta >= SESOI and one-sided paired p (Holm) < 0.05",
+  "NEGATIVE: delta <= -SESOI and lower-tail p (Holm) < 0.05",
+  "INFORMATIVE_NULL: 95% CI inside [-SESOI, +SESOI]",
+  "UNDERPOWERED: MDE80 > SESOI",
+  "otherwise INCONCLUSIVE"
+ ],
+ "hypotheses": [
+  {
+   "id": "H01",
+   "name": "PREDICTED_BEATS_WIDER",
+   "treatment": "C512_W64",
+   "control": "C512_W128",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The predicted width-64 optimum beats width 128 at the same capacity.",
+   "test": "paired"
+  },
+  {
+   "id": "H02",
+   "name": "PREDICTED_BEATS_SMALL",
+   "treatment": "C512_W64",
+   "control": "C64_W16",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The predicted optimum beats a small store and narrow generator.",
+   "test": "paired"
+  },
+  {
+   "id": "H03",
+   "name": "PREDICTED_BEATS_256",
+   "treatment": "C512_W64",
+   "control": "C256_W64",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The predicted capacity beats 256 at the same width (the law says it should be close or better).",
+   "test": "paired"
+  },
+  {
+   "id": "H04",
+   "name": "PREDICTED_BEATS_OVER_CAPACITY",
+   "treatment": "C512_W64",
+   "control": "C4096_W64",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "More capacity than needed does not beat the predicted optimum.",
+   "test": "paired"
+  },
+  {
+   "id": "H05",
+   "name": "PREDICTED_BEATS_NARROW",
+   "treatment": "C512_W64",
+   "control": "C512_W32",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The predicted width beats a narrower generator at the same capacity.",
+   "test": "special"
+  },
+  {
+   "id": "H06",
+   "name": "PREDICTED_BEATS_FROZEN",
+   "treatment": "C512_W64",
+   "control": "FROZEN",
+   "metric": "primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The predicted optimum beats the frozen improver.",
+   "test": "paired"
+  },
+  {
+   "id": "H07",
+   "name": "PREDICTED_COMPOUNDS_MORE",
+   "treatment": "C512_W64",
+   "control": "C512_W128",
+   "metric": "cumulative_primary",
+   "direction": ">",
+   "sesoi": 0.05,
+   "gated": true,
+   "statement": "The predicted optimum compounds where over-breadth does not.",
+   "test": "paired"
+  },
+  {
+   "id": "H08",
+   "name": "GOVERNED_INTEGRITY",
+   "treatment": null,
+   "control": null,
+   "metric": "chain_ok",
+   "direction": ">",
+   "sesoi": 0.0,
+   "gated": true,
+   "test": "special",
+   "statement": "Every chain verifies and no write is rejected."
+  }
+ ],
+ "pilot_disclosure": "A non-sealed 3-world pilot (6 generations, mining k=64) measured the curve 64:0.036, 128:0.068, 256:0.141, 512:0.479, unbounded:0.667. Design provenance only; the sealed run uses fresh salts, k=96 and 8 generations.",
+ "engine_sha256": {
+  "__init__.py": "a07e2ed97e51b66cf13f3741b82386632966558768c2a2217004e48e57d527e4",
+  "engine.py": "71c988c12e560ef6f7efabce1a2bf7d715e51f115541eb217583b22681245b92",
+  "freeze.py": "30a75648966c846195b36552f0fea5aa75b39bc1c18fb5fc32ac8c1770125fbb",
+  "prereg.py": "9a986456b4df5fbcb080ebeb091545986ab56c2e271de9cf7af57317dee4211e",
+  "run.py": "4a5fcb93add980180c965655d1721eaeb79d5ac01460cb5ec31b040edf7bec43",
+  "stats_shim.py": "7a471f1341d59b31327c9f61d59e0c99a805ab576dbbc076539465c62c872a81",
+  "verify_rtr7_offline.py": "11779753745c89d119306bbe53975f9df2671994ac69f3892a56df0f741ec5bb"
+ }
+}

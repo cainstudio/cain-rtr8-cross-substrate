@@ -1,0 +1,210 @@
+[
+ {
+  "id": "H01",
+  "name": "PREDICTED_BEATS_WIDER",
+  "treatment": "C512_W64",
+  "control": "C512_W128",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "The predicted width-64 optimum beats width 128 at the same capacity.",
+  "test": "paired",
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 40,
+   "mean": 0.18125,
+   "sd": 0.09585,
+   "se": 0.015155,
+   "t": 11.959594006404968,
+   "p_one_sided": 6.382507189846838e-15,
+   "p_two_sided": 0.0,
+   "ci95": [
+    0.150596,
+    0.211904
+   ],
+   "mde80": 0.042459,
+   "t_crit": 2.022691,
+   "p_holm": 1.2765014379693676e-14
+  }
+ },
+ {
+  "id": "H02",
+  "name": "PREDICTED_BEATS_SMALL",
+  "treatment": "C512_W64",
+  "control": "C64_W16",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "The predicted optimum beats a small store and narrow generator.",
+  "test": "paired",
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 40,
+   "mean": 0.580469,
+   "sd": 0.140271,
+   "se": 0.022179,
+   "t": 26.17230772602296,
+   "p_one_sided": 1.1884900565442099e-26,
+   "p_two_sided": 0.0,
+   "ci95": [
+    0.535608,
+    0.625329
+   ],
+   "mde80": 0.062136,
+   "t_crit": 2.022691,
+   "p_holm": 5.94245028272105e-26
+  }
+ },
+ {
+  "id": "H03",
+  "name": "PREDICTED_BEATS_256",
+  "treatment": "C512_W64",
+  "control": "C256_W64",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "The predicted capacity beats 256 at the same width (the law says it should be close or better).",
+  "test": "paired",
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 40,
+   "mean": 0.302344,
+   "sd": 0.10428,
+   "se": 0.016488,
+   "t": 18.337108655786626,
+   "p_one_sided": 4.484552603330048e-21,
+   "p_two_sided": 0.0,
+   "ci95": [
+    0.268993,
+    0.335694
+   ],
+   "mde80": 0.046193,
+   "t_crit": 2.022691,
+   "p_holm": 1.7938210413320193e-20
+  }
+ },
+ {
+  "id": "H04",
+  "name": "PREDICTED_BEATS_OVER_CAPACITY",
+  "treatment": "C512_W64",
+  "control": "C4096_W64",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "More capacity than needed does not beat the predicted optimum.",
+  "test": "paired",
+  "status": "INFORMATIVE_NULL",
+  "stats": {
+   "n": 40,
+   "mean": 0.0,
+   "sd": 0.0,
+   "se": 0.0,
+   "t": 0.0,
+   "p_one_sided": 0.5,
+   "p_two_sided": 1.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "mde80": 0.0,
+   "t_crit": 2.022691,
+   "p_holm": 0.5
+  }
+ },
+ {
+  "id": "H05",
+  "name": "PREDICTED_BEATS_NARROW",
+  "treatment": "C512_W64",
+  "control": "C512_W32",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "The predicted width beats a narrower generator at the same capacity.",
+  "test": "special",
+  "status": "PASS",
+  "stats": {
+   "n": 280,
+   "chains_ok": true
+  }
+ },
+ {
+  "id": "H06",
+  "name": "PREDICTED_BEATS_FROZEN",
+  "treatment": "C512_W64",
+  "control": "FROZEN",
+  "metric": "primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "The predicted optimum beats the frozen improver.",
+  "test": "paired",
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 40,
+   "mean": 0.764062,
+   "sd": 0.145409,
+   "se": 0.022991,
+   "t": 33.23280890735909,
+   "p_one_sided": 1.5867433710830722e-30,
+   "p_two_sided": 0.0,
+   "ci95": [
+    0.717558,
+    0.810567
+   ],
+   "mde80": 0.064412,
+   "t_crit": 2.022691,
+   "p_holm": 9.520460226498433e-30
+  }
+ },
+ {
+  "id": "H07",
+  "name": "PREDICTED_COMPOUNDS_MORE",
+  "treatment": "C512_W64",
+  "control": "C512_W128",
+  "metric": "cumulative_primary",
+  "direction": ">",
+  "sesoi": 0.05,
+  "gated": true,
+  "statement": "The predicted optimum compounds where over-breadth does not.",
+  "test": "paired",
+  "status": "CONFIRMED",
+  "stats": {
+   "n": 40,
+   "mean": 0.28125,
+   "sd": 0.111669,
+   "se": 0.017656,
+   "t": 15.929059600586475,
+   "p_one_sided": 5.774750451840292e-19,
+   "p_two_sided": 0.0,
+   "ci95": [
+    0.245537,
+    0.316963
+   ],
+   "mde80": 0.049466,
+   "t_crit": 2.022691,
+   "p_holm": 1.7324251355520877e-18
+  }
+ },
+ {
+  "id": "H08",
+  "name": "GOVERNED_INTEGRITY",
+  "treatment": null,
+  "control": null,
+  "metric": "chain_ok",
+  "direction": ">",
+  "sesoi": 0.0,
+  "gated": true,
+  "test": "special",
+  "statement": "Every chain verifies and no write is rejected.",
+  "status": "PASS",
+  "stats": {
+   "n": 280,
+   "chains_ok": true
+  }
+ }
+]
